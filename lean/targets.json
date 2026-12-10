@@ -24,6 +24,30 @@
           "value": "精确阈值判定了在哪些椭球中心长度下，双量子比特态可以违反三测量设置导引不等式。这一上界也为论文中局域不可及隐藏导引的判据提供了所需的椭球中心界。"
         }
       },
+      "review": {
+        "boundary_cases": "A pure Alice marginal gives a one-point Bob ellipsoid. The witness includes t = 0, and the universal bound at and beyond t = 2/3 excludes strict violation.",
+        "correspondence": {
+          "conclusion": "A non-strict universal upper bound and a strict violation witness at every smaller nonnegative length identify precisely the violating lengths as the interval from zero inclusive to two thirds exclusive.",
+          "correspondence": "The Lean conjunction expresses both mathematical obligations in the frozen README. The upper conjunct uses the explicit TrureTuring upper envelope, and the lower-side witnesses establish sharpness of the crossing of one.",
+          "definitions": "The real Pauli traces reproduce the Bloch data in Eq. (1). The centre reproduces Eq. (4) with the geometric point convention at a pure Alice marginal. The optimized steering value matches Eq. (3) by the fixed dossier's frame correspondence.",
+          "hypotheses": "The state is an arbitrary positive semidefinite trace-one complex matrix on two qubits. The existential sharpness parameter is real, nonnegative and strictly below two thirds.",
+          "reviewer": "site-review-StADbGsH4A9HZyJ9NEbXQkBxESzgfVGLd_jB70yxaPA",
+          "scope": "The frozen proposition treats the F₃ centre bound and the sharp violation cutoff. The optimal envelope at every fixed centre length is a further question in §II. The CHSH and filtered-state problems have separate coordinates.",
+          "source_statement": "In arXiv:2406.03945v1 §II, p. 3, the QSE conjecture asks for a bound on optimized F₃ in terms of the magnitude of Bob's ellipsoid centre. Figure 1(b) and its discussion suggest a cutoff near 0.66. The first item in §V, p. 8, asks for an analytical proof."
+        },
+        "dependencies": "Target.lean imports Mathlib. The source interpretation uses Eqs. (1), (3) and (4) and the dossier's frame correspondence. The separate solution cites the pinned TrureTuring result.",
+        "domains": "The state matrix is complex and indexed by two ordered Fin 2 factors. The Pauli indices range over Fin 3 and all geometric directions and centre lengths are real.",
+        "evidence": {
+          "audit_sha256": "652b882c7981135d32897d4b2bc8735dc2a9380c54f62d41dadec6e35bf16bcb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65b5bba5f3af32351794f6c44b982a60406fc5bb955ee2244773fd32195d4728"
+        },
+        "nonvacuity": "The density domain contains the maximally mixed state. Coordinate settings make the value set nonempty, and the fixed result provides a density witness for each eligible t.",
+        "preparer": "site-publication-42a00594a05edfbd8d07db2ae5183aaf82ea4ce6",
+        "reviewer": "site-review-StADbGsH4A9HZyJ9NEbXQkBxESzgfVGLd_jB70yxaPA",
+        "source_sha256": "fa0c9fd0595b892316947180c54d72d6a3c52418ce4a1459d31c62152db9d084",
+        "target_digest": "f2ff5ad7572aa997e9d51ec82d3b10e18e5ff80cdcce805792c55689c1fab163"
+      },
       "source": {
         "authors": [
           "Andrés F. Ducuara",
@@ -36,7 +60,7 @@
         "revision": "42a00594a05edfbd8d07db2ae5183aaf82ea4ce6",
         "sha256": "fa0c9fd0595b892316947180c54d72d6a3c52418ce4a1459d31c62152db9d084"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f2ff5ad7572aa997e9d51ec82d3b10e18e5ff80cdcce805792c55689c1fab163"
     }
   }
