@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001007-957A-DucuaraSusaSkrzypczykFThreeSteeringEllipsoidThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho$ be a two-qubit density matrix. Write $c_B(\\rho)$ for the Euclidean length of the centre of Bob's quantum steering ellipsoid, and $F_3(\\rho)$ for the optimized three-setting steering value. The steering inequality is violated when $F_3(\\rho)>1$.\n\nDoes every such state satisfy\n$$\nF_3(\\rho)\\le \\max\\{\\sqrt{3(1-c_B(\\rho))},1\\},\n$$\nand, for every real $t$ with $0\\le t<2/3$, does there exist a two-qubit density matrix $\\rho$ with $c_B(\\rho)=t$ and $F_3(\\rho)>1$? Together these conditions say that the centre lengths allowing a violation are exactly $[0,2/3)$.",
+          "title": "Ducuara–Susa–Skrzypczyk quantum steering ellipsoid conjecture on the sharp F₃ threshold",
+          "value": "An exact cutoff identifies the centre lengths at which two-qubit states can violate the three-setting steering inequality. This supplies the centre-bound input to the paper’s criterion for locally inaccessible hidden steering."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 为双量子比特密度矩阵。记 Bob 的量子导引椭球中心的欧氏长度为 $c_B(\\rho)$，优化后的三测量设置导引值为 $F_3(\\rho)$。当 $F_3(\\rho)>1$ 时，导引不等式被违反。\n\n每个这样的态是否都满足\n$$\nF_3(\\rho)\\le \\max\\{\\sqrt{3(1-c_B(\\rho))},1\\},\n$$\n且对每个满足 $0\\le t<2/3$ 的实数 $t$，是否都存在双量子比特密度矩阵 $\\rho$，使得 $c_B(\\rho)=t$ 且 $F_3(\\rho)>1$？这两个条件合起来说明，允许违反不等式的中心长度恰为 $[0,2/3)$。",
+          "title": "Ducuara–Susa–Skrzypczyk 量子导引椭球猜想中的 F₃ 导引精确阈值",
+          "value": "精确阈值判定了在哪些椭球中心长度下，双量子比特态可以违反三测量设置导引不等式。这一上界也为论文中局域不可及隐藏导引的判据提供了所需的椭球中心界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrés F. Ducuara",
+          "Cristian E. Susa",
+          "Paul Skrzypczyk"
+        ],
+        "locator": "§II, p. 3, QSE conjecture, its F₃ discussion, and Fig. 1(b). The first research question in §V, p. 8, asks for analytical proofs.",
+        "path": "README.md",
+        "prior_credit": "Ducuara, Susa, and Skrzypczyk pose the F₃ conjecture and report a numerical estimate of 0.66 in §II. TrureTuring’s SteeringEllipsoidFThreeThreshold.result at the cited revision proves the explicit upper bound and supplies violating states at each nonnegative centre length below 2/3.",
+        "revision": "42a00594a05edfbd8d07db2ae5183aaf82ea4ce6",
+        "sha256": "fa0c9fd0595b892316947180c54d72d6a3c52418ce4a1459d31c62152db9d084"
+      },
+      "state": "preparing",
+      "target_digest": "f2ff5ad7572aa997e9d51ec82d3b10e18e5ff80cdcce805792c55689c1fab163"
+    }
+  }
 }
