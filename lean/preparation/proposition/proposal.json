@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A two-qubit density matrix is a positive semidefinite complex matrix of trace one on $\\mathbb C^2\\otimes\\mathbb C^2$.",
+      "id": "density-state",
+      "lean_fragment": "(∀ ρ : FThreeTwoQubit, ρ.PosSemidef → trace ρ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\boldsymbol{\\sigma}=(\\sigma_x,\\sigma_y,\\sigma_z)$ be the Pauli matrices, and define the marginal Bloch vectors $\\mathbf a,\\mathbf b$ and the correlation matrix $T$ by\n$$\na_i=\\operatorname{Re}\\operatorname{tr}[\\rho(\\sigma_i\\otimes I)],\\quad\nb_j=\\operatorname{Re}\\operatorname{tr}[\\rho(I\\otimes\\sigma_j)],\\quad\nT_{ij}=\\operatorname{Re}\\operatorname{tr}[\\rho(\\sigma_i\\otimes\\sigma_j)].\n$$",
+      "id": "pauli-readouts",
+      "lean_fragment": "noncomputable def fThreeBlochA (ρ : FThreeTwoQubit) (i : Fin 3) : ℝ :=\n  (trace (ρ * (fThreePauli i ⊗ₖ (1 : FThreeQubit)))).re\n\nnoncomputable def fThreeBlochB (ρ : FThreeTwoQubit) (j : Fin 3) : ℝ :=\n  (trace (ρ * ((1 : FThreeQubit) ⊗ₖ fThreePauli j))).re\n\nnoncomputable def fThreeCorrelation (ρ : FThreeTwoQubit) (i j : Fin 3) : ℝ :=\n  (trace (ρ * (fThreePauli i ⊗ₖ fThreePauli j))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bob's quantum steering ellipsoid describes the states to which Alice can steer Bob by local measurements on her qubit. Its centre is\n$$\n\\mathbf c_B=\n\\begin{cases}\n(\\mathbf b-T^{\\mathsf T}\\mathbf a)/(1-\\|\\mathbf a\\|_2^2), & \\|\\mathbf a\\|_2<1,\\\\\n\\mathbf b, & \\|\\mathbf a\\|_2=1.\n\\end{cases}\n\\qquad c_B(\\rho)=\\|\\mathbf c_B\\|_2.\n$$",
+      "id": "bob-centre",
+      "lean_fragment": "noncomputable def fThreeCentreB (ρ : FThreeTwoQubit) : FThreeDirection :=\n  if fThreeLength (fThreeBlochA ρ) = 1 then fThreeBlochB ρ\n  else fun j => (fThreeBlochB ρ j - ∑ i, fThreeCorrelation ρ i j * fThreeBlochA ρ i) /\n    (1 - fThreeLength (fThreeBlochA ρ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The optimized value $F_3(\\rho)$ is the supremum of\n$$\n\\frac{1}{\\sqrt{3}}\\left|\\sum_{i=1}^3\n\\operatorname{tr}\\bigl[\\rho((\\boldsymbol\\alpha_i\\cdot\\boldsymbol\\sigma)\\otimes\n(\\boldsymbol\\beta_i\\cdot\\boldsymbol\\sigma))\\bigr]\\right|\n$$\nover three real unit vectors $\\boldsymbol\\alpha_i\\in\\mathbb R^3$ and an orthonormal frame $(\\boldsymbol\\beta_1,\\boldsymbol\\beta_2,\\boldsymbol\\beta_3)$ in $\\mathbb R^3$. This optimization gives the singular-value expression $\\sqrt{s_1^2+s_2^2+s_3^2}$ in Eq. (3), where $s_i$ are the singular values of $T$.",
+      "id": "optimized-f-three",
+      "lean_fragment": "noncomputable def fThreeSpin (v : FThreeDirection) : FThreeQubit :=\n  ∑ i, (v i : ℂ) • fThreePauli i\n\n/-- Optimize over three unit Alice directions and an orthonormal Bob frame. -/\nnoncomputable def fThreeSteeringValue (ρ : FThreeTwoQubit) : ℝ :=\n  sSup {r : ℝ | ∃ α β : Fin 3 → FThreeDirection,\n    (∀ i, fThreeLength (α i) = 1) ∧\n    (∀ i j, β i ⬝ᵥ β j = if i = j then 1 else 0) ∧\n    r = ‖∑ i, trace (ρ * (fThreeSpin (α i) ⊗ₖ fThreeSpin (β i)))‖ / Real.sqrt 3}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such state satisfy\n$$\nF_3(\\rho)\\le \\max\\{\\sqrt{3(1-c_B(\\rho))},1\\},\n$$",
+      "id": "universal-bound",
+      "lean_fragment": "(∀ ρ : FThreeTwoQubit, ρ.PosSemidef → trace ρ = 1 →\n    fThreeSteeringValue ρ ≤ max (Real.sqrt (3 * (1 - fThreeLength (fThreeCentreB ρ)))) 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and, for every real $t$ with $0\\le t<2/3$, does there exist a two-qubit density matrix $\\rho$ with $c_B(\\rho)=t$ and $F_3(\\rho)>1$? Together these conditions say that the centre lengths allowing a violation are exactly $[0,2/3)$.",
+      "id": "threshold-witnesses",
+      "lean_fragment": "(∀ t : ℝ, 0 ≤ t → t < 2 / 3 → ∃ ρ : FThreeTwoQubit,\n    ρ.PosSemidef ∧ trace ρ = 1 ∧ fThreeLength (fThreeCentreB ρ) = t ∧ 1 < fThreeSteeringValue ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42a00594a05edfbd8d07db2ae5183aaf82ea4ce6",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives an explicit universal bound and asks for a strictly violating state at every centre length in $[0,2/3)$. The two clauses make the crossing of the steering bound sharp.",
+      "credit": "Ducuara, Susa and Skrzypczyk formulated the centre-dependent conjecture in §II and reported a numerical estimate of $0.66$. TrureTuring's pinned SteeringEllipsoidFThreeThreshold.result supplies the explicit bound, the exact cutoff and the witnesses.",
+      "motivation": "A bound depending only on the steering ellipsoid centre identifies which centre lengths permit violation of the three-setting steering inequality. It supplies the geometric input used in the paper's criterion for one-sided filtering.",
+      "statement": "Let $\\rho$ be a two-qubit density matrix. Write $c_B(\\rho)$ for the Euclidean length of the centre of Bob's quantum steering ellipsoid, and $F_3(\\rho)$ for the optimized three-setting steering value. The steering inequality is violated when $F_3(\\rho)>1$.\n\nDoes every such state satisfy\n$$\nF_3(\\rho)\\le \\max\\{\\sqrt{3(1-c_B(\\rho))},1\\},\n$$\nand, for every real $t$ with $0\\le t<2/3$, does there exist a two-qubit density matrix $\\rho$ with $c_B(\\rho)=t$ and $F_3(\\rho)>1$? Together these conditions say that the centre lengths allowing a violation are exactly $[0,2/3)$.",
+      "title": "Ducuara–Susa–Skrzypczyk quantum steering ellipsoid conjecture on the sharp F₃ threshold"
+    },
+    "zh": {
+      "contribution": "冻结目标给出适用于所有双量子比特态的显式上界，并要求对 $[0,2/3)$ 中的每个中心长度找到严格违反不等式的态。两项结论共同刻画精确阈值。",
+      "credit": "Ducuara、Susa 和 Skrzypczyk 在第 II 节提出依赖中心长度的猜想，并给出约 $0.66$ 的数值估计。显式上界、精确阈值和逐点见证由 TrureTuring 的固定声明 SteeringEllipsoidFThreeThreshold.result 给出。",
+      "motivation": "用导引椭球中心长度控制优化导引值，可以确定哪些长度允许违反三测量设置导引不等式。中心界为论文的单侧滤波判据提供几何条件。",
+      "statement": "设 $\\rho$ 为双量子比特密度矩阵。记 Bob 的量子导引椭球中心的欧氏长度为 $c_B(\\rho)$，优化后的三测量设置导引值为 $F_3(\\rho)$。当 $F_3(\\rho)>1$ 时，导引不等式被违反。\n\n每个这样的态是否都满足\n$$\nF_3(\\rho)\\le \\max\\{\\sqrt{3(1-c_B(\\rho))},1\\},\n$$\n且对每个满足 $0\\le t<2/3$ 的实数 $t$，是否都存在双量子比特密度矩阵 $\\rho$，使得 $c_B(\\rho)=t$ 且 $F_3(\\rho)>1$？这两个条件合起来说明，允许违反不等式的中心长度恰为 $[0,2/3)$。",
+      "title": "Ducuara–Susa–Skrzypczyk 量子导引椭球猜想中的 F₃ 导引精确阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001007-957A-DucuaraSusaSkrzypczykFThreeSteeringEllipsoidThreshold",
+  "review_scope": {
+    "boundary_cases": "A pure Alice marginal gives a one-point Bob ellipsoid. The witness includes t = 0, and the universal bound at and beyond t = 2/3 excludes strict violation.",
+    "correspondence": {
+      "conclusion": "A non-strict universal upper bound and a strict violation witness at every smaller nonnegative length identify precisely the violating lengths as the interval from zero inclusive to two thirds exclusive.",
+      "correspondence": "The Lean conjunction expresses both mathematical obligations in the frozen README. The upper conjunct uses the explicit TrureTuring upper envelope, and the lower-side witnesses establish sharpness of the crossing of one.",
+      "definitions": "The real Pauli traces reproduce the Bloch data in Eq. (1). The centre reproduces Eq. (4) with the geometric point convention at a pure Alice marginal. The optimized steering value matches Eq. (3) by the fixed dossier's frame correspondence.",
+      "hypotheses": "The state is an arbitrary positive semidefinite trace-one complex matrix on two qubits. The existential sharpness parameter is real, nonnegative and strictly below two thirds.",
+      "reviewer": "site-review-StADbGsH4A9HZyJ9NEbXQkBxESzgfVGLd_jB70yxaPA",
+      "scope": "The frozen proposition treats the F₃ centre bound and the sharp violation cutoff. The optimal envelope at every fixed centre length is a further question in §II. The CHSH and filtered-state problems have separate coordinates.",
+      "source_statement": "In arXiv:2406.03945v1 §II, p. 3, the QSE conjecture asks for a bound on optimized F₃ in terms of the magnitude of Bob's ellipsoid centre. Figure 1(b) and its discussion suggest a cutoff near 0.66. The first item in §V, p. 8, asks for an analytical proof."
+    },
+    "dependencies": "Target.lean imports Mathlib. The source interpretation uses Eqs. (1), (3) and (4) and the dossier's frame correspondence. The separate solution cites the pinned TrureTuring result.",
+    "domains": "The state matrix is complex and indexed by two ordered Fin 2 factors. The Pauli indices range over Fin 3 and all geometric directions and centre lengths are real.",
+    "nonvacuity": "The density domain contains the maximally mixed state. Coordinate settings make the value set nonempty, and the fixed result provides a density witness for each eligible t.",
+    "preparer": "site-publication-42a00594a05edfbd8d07db2ae5183aaf82ea4ce6",
+    "reviewer": "site-review-StADbGsH4A9HZyJ9NEbXQkBxESzgfVGLd_jB70yxaPA",
+    "source_sha256": "fa0c9fd0595b892316947180c54d72d6a3c52418ce4a1459d31c62152db9d084",
+    "target_digest": "f2ff5ad7572aa997e9d51ec82d3b10e18e5ff80cdcce805792c55689c1fab163"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrés F. Ducuara",
+      "Cristian E. Susa",
+      "Paul Skrzypczyk"
+    ],
+    "locator": "§II, p. 3, QSE conjecture, its F₃ discussion, and Fig. 1(b). The first research question in §V, p. 8, asks for analytical proofs.",
+    "path": "README.md",
+    "prior_credit": "Ducuara, Susa, and Skrzypczyk pose the F₃ conjecture and report a numerical estimate of 0.66 in §II. TrureTuring’s SteeringEllipsoidFThreeThreshold.result at the cited revision proves the explicit upper bound and supplies violating states at each nonnegative centre length below 2/3.",
+    "revision": "42a00594a05edfbd8d07db2ae5183aaf82ea4ce6",
+    "sha256": "fa0c9fd0595b892316947180c54d72d6a3c52418ce4a1459d31c62152db9d084"
+  },
+  "source_digest": "fa0c9fd0595b892316947180c54d72d6a3c52418ce4a1459d31c62152db9d084",
+  "sources": {
+    "README.md": {
+      "sha256": "fa0c9fd0595b892316947180c54d72d6a3c52418ce4a1459d31c62152db9d084"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker\n\nabbrev FThreeQubit := Matrix (Fin 2) (Fin 2) ℂ\nabbrev FThreeTwoQubit := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\nabbrev FThreeDirection := Fin 3 → ℝ\n\n/-- The Pauli matrices in X, Y, Z order. -/\nnoncomputable def fThreePauli (i : Fin 3) : FThreeQubit :=\n  let X : FThreeQubit := !![0, 1; 1, 0]\n  let Z : FThreeQubit := !![1, 0; 0, -1]\n  ![X, Complex.I • (X * Z), Z] i\n\nnoncomputable def fThreeLength (v : FThreeDirection) : ℝ :=\n  Real.sqrt (∑ i, v i ^ 2)\n\nnoncomputable def fThreeBlochA (ρ : FThreeTwoQubit) (i : Fin 3) : ℝ :=\n  (trace (ρ * (fThreePauli i ⊗ₖ (1 : FThreeQubit)))).re\n\nnoncomputable def fThreeBlochB (ρ : FThreeTwoQubit) (j : Fin 3) : ℝ :=\n  (trace (ρ * ((1 : FThreeQubit) ⊗ₖ fThreePauli j))).re\n\nnoncomputable def fThreeCorrelation (ρ : FThreeTwoQubit) (i j : Fin 3) : ℝ :=\n  (trace (ρ * (fThreePauli i ⊗ₖ fThreePauli j))).re\n\n/-- Bob's centre is his marginal Bloch vector when Alice's marginal is pure. -/\nnoncomputable def fThreeCentreB (ρ : FThreeTwoQubit) : FThreeDirection :=\n  if fThreeLength (fThreeBlochA ρ) = 1 then fThreeBlochB ρ\n  else fun j => (fThreeBlochB ρ j - ∑ i, fThreeCorrelation ρ i j * fThreeBlochA ρ i) /\n    (1 - fThreeLength (fThreeBlochA ρ) ^ 2)\n\nnoncomputable def fThreeSpin (v : FThreeDirection) : FThreeQubit :=\n  ∑ i, (v i : ℂ) • fThreePauli i\n\n/-- Optimize over three unit Alice directions and an orthonormal Bob frame. -/\nnoncomputable def fThreeSteeringValue (ρ : FThreeTwoQubit) : ℝ :=\n  sSup {r : ℝ | ∃ α β : Fin 3 → FThreeDirection,\n    (∀ i, fThreeLength (α i) = 1) ∧\n    (∀ i j, β i ⬝ᵥ β j = if i = j then 1 else 0) ∧\n    r = ‖∑ i, trace (ρ * (fThreeSpin (α i) ⊗ₖ fThreeSpin (β i)))‖ / Real.sqrt 3}\n\n/-- The F₃ part of the QSE conjecture, with sharpness of the violation cutoff. -/\ndef wishpool_target_prop : Prop :=\n  (∀ ρ : FThreeTwoQubit, ρ.PosSemidef → trace ρ = 1 →\n    fThreeSteeringValue ρ ≤ max (Real.sqrt (3 * (1 - fThreeLength (fThreeCentreB ρ)))) 1) ∧\n  (∀ t : ℝ, 0 ≤ t → t < 2 / 3 → ∃ ρ : FThreeTwoQubit,\n    ρ.PosSemidef ∧ trace ρ = 1 ∧ fThreeLength (fThreeCentreB ρ) = t ∧ 1 < fThreeSteeringValue ρ)\n",
+    "state": "preparing",
+    "target_digest": "f2ff5ad7572aa997e9d51ec82d3b10e18e5ff80cdcce805792c55689c1fab163"
+  },
+  "target_id": "proposition"
+}

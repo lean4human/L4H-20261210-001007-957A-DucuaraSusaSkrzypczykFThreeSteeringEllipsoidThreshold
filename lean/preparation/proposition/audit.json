@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive semidefiniteness allows zero eigenvalues. Pure states and rank-deficient mixed states both belong to this domain.",
+      "clause": "density-state",
+      "conclusion": "Both conjuncts use physical density matrices, with positivity and trace one as antecedents for the bound and conjuncts for each witness.",
+      "definitions": "The product of two Fin 2 index types represents the four-dimensional Hilbert space of the ordered pair of qubits.",
+      "dependencies": "The matrix representation, complex scalars, positivity predicate and trace come from Mathlib. The product indexing fixes Alice before Bob.",
+      "hypotheses": "Matrix.PosSemidef imposes positive semidefiniteness, including Hermiticity. The equation trace ρ = 1 fixes the normalization.",
+      "nonvacuity": "The maximally mixed state, the four-dimensional identity divided by four, is a positive semidefinite matrix of trace one.",
+      "quantifiers": "The bound ranges over every complex two-qubit matrix under the stated density conditions, and the witness clause uses the same matrix type.",
+      "scope_and_credit": "The state space is the one used before Eq. (1) in the Ducuara, Susa and Skrzypczyk paper and in the fixed TrureTuring claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite readouts apply at zero Bloch vector and at pure marginals. They contain no division by a marginal radius.",
+      "clause": "pauli-readouts",
+      "conclusion": "The two real Bloch vectors and the real correlation matrix agree with the entries of the block matrix in Eq. (1).",
+      "definitions": "The Pauli matrices are X, iXZ and Z. The three trace readouts use the first tensor factor for Alice and the second for Bob.",
+      "dependencies": "The definitions use complex matrix multiplication, the Kronecker product, trace and real part, with identity on the unmeasured factor.",
+      "hypotheses": "For a density state the product of the state and a Hermitian Pauli observable has real trace by conjugation and cyclicity.",
+      "nonvacuity": "The three explicitly given Pauli matrices span the coordinate directions. The maximally mixed state gives zero for each of the three readouts.",
+      "quantifiers": "Each marginal component ranges over three Pauli indices. The correlation entry uses two independently ranging Pauli indices.",
+      "scope_and_credit": "Ducuara, Susa and Skrzypczyk give the readouts in §II, p. 2, Eq. (1). The Lean definitions spell out the real representations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At Alice Bloch norm one the first Lean branch returns Bob's vector and avoids division by zero. At norm zero the Eq. (4) expression also returns Bob's vector.",
+      "clause": "bob-centre",
+      "conclusion": "The mixed branch gives Bob's centre in Eq. (4). A pure Alice marginal makes the bipartite density state a product and the centre equals Bob's marginal.",
+      "definitions": "The component sum is the jth coordinate of the transposed correlation matrix applied to Alice's Bloch vector. The radius uses Euclidean length.",
+      "dependencies": "The centre uses both marginal readouts, the correlation matrix and the Euclidean length. The pure-case interpretation uses the product state property.",
+      "hypotheses": "The reduced state on Alice is a qubit density matrix, so her Bloch norm is at most one. The Lean branch test gives the same split on this domain.",
+      "nonvacuity": "The maximally mixed state has mixed Alice marginal. A product state with a pure Alice factor exhibits the point ellipsoid branch.",
+      "quantifiers": "For each density state the centre is a real three-vector, and its jth mixed-branch coordinate sums over the three Alice indices.",
+      "scope_and_credit": "Eq. (4) gives the mixed-marginal formula on p. 3. The point ellipsoid case extends the same geometric meaning to the pure marginal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero correlation gives zero for every setting. For nonzero correlation energy the dossier's balanced frame gives equal nonzero lengths for the alignment.",
+      "clause": "optimized-f-three",
+      "conclusion": "This frame optimization yields the singular-value norm of Eq. (3) through the equal-diagonal frame argument for the Gram matrix of T in the fixed dossier.",
+      "definitions": "The value divides the norm of the sum of three tensor-observable traces by the square root of three. Each spin is the Pauli expansion of its direction.",
+      "dependencies": "The construction uses Euclidean length, dot products, the spin trace values and the real supremum. The dossier separately justifies the Eq. (3) correspondence.",
+      "hypotheses": "The states relevant to the target are Hermitian by positivity. The setting traces are real, and simultaneous sign reversal of Alice's directions reverses their sum.",
+      "nonvacuity": "A coordinate frame and coordinate unit directions provide a setting. The fixed module records values_nonempty and values_bddAbove for the relevant supremum.",
+      "quantifiers": "The supremum ranges over a triple of real unit Alice directions and a triple of Bob directions satisfying every pairwise Gram condition.",
+      "scope_and_credit": "Eq. (3) is the optimized Costa–Angelo value quoted by the paper. The fixed target and TrureTuring result use its equivalent variable-frame formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For centre length at least two thirds the right-hand side is one, including at equality. At zero centre the bound is the square root of three.",
+      "clause": "universal-bound",
+      "conclusion": "The non-strict bound has the maximum of one and the square root of three times one minus the centre length on its right-hand side.",
+      "definitions": "The centre input is the Euclidean length of fThreeCentreB and fThreeSteeringValue uses the paper's optimized three-setting convention.",
+      "dependencies": "The fixed theorem result includes universal_bound as its first conjunct. The Mathlib target unfolds the centre length and the steering supremum.",
+      "hypotheses": "The upper bound assumes positive semidefiniteness and trace one, with the definition explicitly covering the pure Alice marginal.",
+      "nonvacuity": "The maximally mixed state and pure entangled states belong to the quantified domain, with the former realizing centre length zero.",
+      "quantifiers": "Every two-qubit density state belongs to the universal clause. The optimized value and the centre length are computed from that same state.",
+      "scope_and_credit": "The paper asks for an analytic bound depending on centre length. The explicit envelope here is the upper bound supplied by the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness condition includes t = 0 and excludes t = 2/3. The universal conjunct forbids any violating state at or above the upper endpoint.",
+      "clause": "threshold-witnesses",
+      "conclusion": "Strict violation holds at each permitted length. Together with the first conjunct and nonnegativity of length this gives the exact interval in the manuscript.",
+      "definitions": "The same witness has Bob centre length exactly t and optimized three-setting value strictly larger than one.",
+      "dependencies": "The second component of the fixed result is threshold_family. The exclusion direction for the interval uses the numerical branches of the universal bound.",
+      "hypotheses": "The antecedents are 0 ≤ t and t < 2/3. The witness again satisfies both positive semidefiniteness and trace normalization.",
+      "nonvacuity": "Zero satisfies both parameter inequalities. The fixed threshold_family supplies a physical witness for zero and for every other permitted parameter.",
+      "quantifiers": "For each real t in the half-open interval from zero to two thirds, there exists a density matrix that may depend on t.",
+      "scope_and_credit": "The paper's Fig. 1(b) suggests a cutoff near 0.66. TrureTuring supplies the exact rational value and the witnesses that establish sharpness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65b5bba5f3af32351794f6c44b982a60406fc5bb955ee2244773fd32195d4728",
+  "repository": "lean4human/L4H-20261210-001007-957A-DucuaraSusaSkrzypczykFThreeSteeringEllipsoidThreshold",
+  "reviewer_operation": "site-review-StADbGsH4A9HZyJ9NEbXQkBxESzgfVGLd_jB70yxaPA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit checks both proof obligations in the frozen manuscript, the universal upper bound and the pointwise strict-violation witnesses. It also checks the complete density-state domain, Pauli readouts, both branches of Bob's centre definition, the real setting supremum and its equivalence to the value in Eq. (3). The precision of two thirds and the explicit bound are the fixed TrureTuring refinement of the paper's centre-dependent conjecture and numerical discussion. The exact interval follows from the two clauses and nonnegativity of a centre length.",
+  "source_digest": "fa0c9fd0595b892316947180c54d72d6a3c52418ce4a1459d31c62152db9d084",
+  "target_id": "proposition"
+}
